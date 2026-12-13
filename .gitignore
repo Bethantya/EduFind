@@ -5,3 +5,4 @@ venv/
 .env
 .ipynb_checkpoints/
 .vscode/
+.dataset/cleaned/dataset_edufind_final.csv

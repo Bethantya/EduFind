@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFind — Pencarian Beasiswa &amp; Perguruan Tinggi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-state="home">
+  <div class="app-shell">
+    <!-- Sticky Header (visible in results state) -->
+    <header class="top-header" id="topHeader" aria-hidden="true">
+      <div class="container header-inner">
+        <button
+          type="button"
+          class="brand-mark brand-mark--compact"
+          id="brandHomeBtn"
+          aria-label="Kembali ke beranda EduFind"
+        >
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+              <circle cx="17.5" cy="17.5" r="12.5" stroke="currentColor" stroke-width="2.8" />
+              <path d="M26.5 26.5L35 35" stroke="#ED3F27" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M17.5 11.2L25 14.8L17.5 18.4L10 14.8L17.5 11.2Z" fill="var(--logo-cap, currentColor)" fill-opacity="0.18" stroke="var(--logo-cap, currentColor)" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M13.2 16.8V20.2C13.2 21.4 15.1 22.3 17.5 22.3C19.9 22.3 21.8 21.4 21.8 20.2V16.8" stroke="var(--logo-cap, currentColor)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M24 15.3V19.6" stroke="#ED3F27" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="24" cy="20.5" r="1.1" fill="#ED3F27" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-edu">Edu</span><span class="brand-find">Find</span><span class="brand-dot"></span>
+          </span>
+        </button>
+
+        <form class="search-form search-form--compact" id="headerSearchForm" role="search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="headerQueryInput"
+              class="search-input"
+              placeholder="Cari beasiswa, universitas, atau program studi..."
+              autocomplete="off"
+              aria-label="Kata kunci pencarian"
+            />
+            <button
+              type="button"
+              class="clear-btn"
+              id="headerClearBtn"
+              aria-label="Hapus kata kunci"
+              hidden
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="submit" class="search-submit-btn">Cari</button>
+          </div>
+        </form>
+
+        <div class="mode-switch mode-switch--compact" role="group" aria-label="Metode retrieval">
+          <button type="button" class="mode-btn is-active" data-mode="hybrid">Hybrid</button>
+          <button type="button" class="mode-btn" data-mode="bm25">BM25</button>
+          <button type="button" class="mode-btn" data-mode="dense">Dense</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero / Home State -->
+    <main class="main-content">
+      <section class="hero-section" id="heroSection">
+        <div class="hero-card">
+          <div class="hero-brand">
+            <span class="brand-icon brand-icon--lg" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+                <circle cx="17.5" cy="17.5" r="12.5" stroke="currentColor" stroke-width="2.6" />
+                <path d="M26.5 26.5L35 35" stroke="#ED3F27" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M17.5 11.2L25 14.8L17.5 18.4L10 14.8L17.5 11.2Z" fill="var(--logo-cap, #FFB95D)" fill-opacity="0.24" stroke="var(--logo-cap, #FFB95D)" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M13.2 16.8V20.2C13.2 21.4 15.1 22.3 17.5 22.3C19.9 22.3 21.8 21.4 21.8 20.2V16.8" stroke="var(--logo-cap, #FFB95D)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M24 15.3V19.6" stroke="#ED3F27" stroke-width="1.7" stroke-linecap="round" />
+                <circle cx="24" cy="20.5" r="1.1" fill="#ED3F27" />
+              </svg>
+            </span>
+            <h1 class="hero-title">
+              <span class="brand-edu">Edu</span><span class="brand-find">Find</span><span class="brand-dot brand-dot--lg"></span>
+            </h1>
+          </div>
+
+          <p class="hero-subtitle">
+            Mesin pencari informasi beasiswa dan perguruan tinggi berbasis
+            <strong>BM25</strong> &amp; <strong>Dense Retrieval</strong>.
+          </p>
+
+          <form class="search-form search-form--hero" id="heroSearchForm" role="search">
+            <div class="search-input-wrap search-input-wrap--hero">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="heroQueryInput"
+                class="search-input"
+                placeholder="Cari beasiswa S1, KIP Kuliah, LPDP, atau profil kampus..."
+                autocomplete="off"
+                autofocus
+                aria-label="Kata kunci pencarian"
+              />
+              <button
+                type="button"
+                class="clear-btn"
+                id="heroClearBtn"
+                aria-label="Hapus kata kunci"
+                hidden
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button type="submit" class="search-submit-btn search-submit-btn--hero">
+                Cari
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-controls">
+            <div class="mode-switch" role="group" aria-label="Pilih metode retrieval">
+              <button type="button" class="mode-btn is-active" data-mode="hybrid" title="Gabungan BM25 &amp; Dense Retrieval">
+                Hybrid
+              </button>
+              <button type="button" class="mode-btn" data-mode="bm25" title="Pencarian leksikal BM25">
+                BM25
+              </button>
+              <button type="button" class="mode-btn" data-mode="dense" title="Pencarian semantik Dense Retrieval">
+                Dense
+              </button>
+            </div>
+            <span class="shortcut-hint" aria-hidden="true">Tekan <kbd>/</kbd> untuk mencari</span>
+          </div>
+
+          <div class="suggestions-wrap" id="suggestionsWrap">
+            <span class="suggestions-label">Pencarian populer:</span>
+            <div class="suggestions-list" id="suggestionsList"></div>
+          </div>
+
+          <div class="corpus-pill" id="corpusStatsPill">
+            <span class="corpus-dot"></span>
+            <span id="corpusStatsText">Memuat indeks dokumen...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results State -->
+      <section class="results-section" id="resultsSection" hidden>
+        <div class="container results-container">
+          <div class="toolbar">
+            <div class="topic-filters" id="topicFilters" role="tablist" aria-label="Filter kategori topik"></div>
+            <div class="results-meta" id="resultsMeta"></div>
+          </div>
+
+          <div class="results-list" id="resultsList" aria-live="polite"></div>
+
+          <nav class="pagination" id="pagination" aria-label="Navigasi halaman hasil"></nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>EduFind &mdash; Information Retrieval Engine</span>
+        <span class="footer-sep">&middot;</span>
+        <span id="footerBackendInfo">BM25 &amp; Dense Retrieval</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Document Detail Slide-over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="detail-drawer"
+    id="detailDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-header-meta">
+        <span class="doc-id-badge" id="drawerDocId"></span>
+        <span class="drawer-date" id="drawerDate"></span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup pratinjau dokumen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-topics" id="drawerTopics"></div>
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-url-row" id="drawerUrlRow"></div>
+      <div class="drawer-divider"></div>
+      <div class="drawer-content" id="drawerContent"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-secondary" id="drawerCopyBtn">Salin Tautan</button>
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+        id="drawerExternalLink"
+      >
+        Kunjungi Situs Resmi
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
