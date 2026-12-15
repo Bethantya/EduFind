@@ -35,8 +35,9 @@ def _create_fastapi_app() -> Optional[Any]:
         from fastapi import FastAPI, HTTPException, Query
         from fastapi.responses import FileResponse, HTMLResponse
         from fastapi.staticfiles import StaticFiles
-    except ImportError:
-        return None
+    except ImportError as exc:
+    print("FASTAPI IMPORT ERROR:", repr(exc))
+    return None
 
     app = FastAPI(title="EduFind Search Engine", version="1.0.0")
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
