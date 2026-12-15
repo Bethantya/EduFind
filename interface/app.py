@@ -80,6 +80,7 @@ def _create_fastapi_app() -> Optional[Any]:
 
 
 app = _create_fastapi_app()
+print("FASTAPI APP:", app)
 
 
 class _StdlibHandler(BaseHTTPRequestHandler):
